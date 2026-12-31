@@ -50,4 +50,23 @@ const loginUser = async (req, res) => {
   }
 };
 
-export { registerUser, loginUser };
+const userCredits = async (req, res) => {
+  try {
+    const { userId } = req.body;
+    const user = await userModel.findById(userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+
+    return res.json({
+      success: true,
+      credits: user.creditBalance,
+      user: { name: user.name },
+    });
+  } catch (error) {
+    console.error("Could not retrieve user credits:", error);
+    return res.status(500).json({ success: false, message: "Unable to retrieve user credits" });
+  }
+};
+
+export { registerUser, loginUser, userCredits };
