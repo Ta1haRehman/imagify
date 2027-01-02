@@ -1,7 +1,7 @@
 import React, { useContext } from 'react'
 import { motion } from 'framer-motion'
 import { assets, plans } from '../assets/assets'
-import { AppContext } from '../context/AppContext'
+import { AppContext } from '../context/appContext'
 
 const BuyCredit = () => {
   const { user } = useContext(AppContext)
